@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - DK Rental</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0b0b0b;
+      color: #eee;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(6px);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #ff4d4d !important;
+    }
+    .nav-link {
+      color: #ddd !important;
+      margin-left: 15px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #ff4d4d !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+                  url('https://4kwallpapers.com/images/wallpapers/bmw-m-1000-rr-bmw-m3-competition-bmw-m4-competition-race-6804x3307-2754.jpg') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #ccc;
+      max-width: 600px;
+    }
+    .hero .btn {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #ff4d4d, #ff9800);
+      border: none;
+      border-radius: 40px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      color: #fff;
+    }
+    .hero .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff4d4d;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.2rem;
+      color: #fff;
+    }
+    .section-title::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: #ff4d4d;
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+    }
+    .card-title {
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+    }
+    .card-text {
+      color: #bbb;
+      text-align: center;
+    }
+    .card .btn {
+      background: linear-gradient(90deg, #ff4d4d, #ff9800);
+      border: none;
+      border-radius: 30px;
+      padding: 8px 20px;
+      transition: all 0.3s;
+      color: #fff;
+      font-weight: 600;
+    }
+    .card .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 15px #ff4d4d;
+    }
+    /* Testimonials */
+   .testimonial {
+      background: rgba(255,255,255,0.05);
+      border-radius: 14px;
+      padding: 40px 30px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+    }
+    .testimonial:hover {
+      transform: scale(1.03);
+    }
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #ff4d4d;
+    }
+
+   /* CTA */
+   .cta-section {
+     background: linear-gradient(90deg, #ff4d4d, #ff9800);
+     padding: 80px 20px;
+     text-align: center;
+     color: #fff;
+   }
+   .cta-section h2 {
+     font-size: 2.8rem;
+     margin-bottom: 15px;
+     font-weight: 700;
+   }
+   .cta-section .btn {
+     border-radius: 40px;
+     padding: 14px 32px;
+     background: #000;
+     color: #fff;
+     font-weight: 600;
+     transition: all 0.3s;
+   }
+   .cta-section .btn:hover {
+     background: #fff;
+     color: #ff4d4d;
+   }
+   /* Features */
+   .feature-box {
+      padding: 40px;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      border-radius: 14px;
+      transition: all 0.4s;
+    }
+    .feature-box i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #ff4d4d;
+    }
+    .feature-box:hover {
+      background: linear-gradient(135deg, #ff4d4d, #ff9800);
+      color: #fff;
+      transform: translateY(-10px);
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: #999;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">DK-Automobiles</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="spare.html">Spares</a></li>
+        <li class="nav-item"><a class="nav-link" href="bike.html">Bikes</a></li>
+        <li class="nav-item"><a class="nav-link" href="car.html">Cars</a></li>
+        
+        <li class="nav-item"><a class="nav-link" href="contact1.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+  <h1>Ride in Style</h1>
+  <p>Explore premium car rentals, bike rentals, spare parts, and top-notch vehicle services — all in one place.</p>
+  <a href="#categories" class="btn">Explore Now</a>
+</header>
+
+<!-- Main Categories Section -->
+<section class="container my-5" id="categories">
+  <h2 class="section-title">What We Offer</h2>
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <img src="https://siempreauto.com/wp-content/uploads/sites/9/2023/09/shutterstock_2340377479.jpg?w=1200" class="card-img-top" alt="Services" style="height:200px; object-fit:cover; border-radius:12px;">
+        <h5 class="card-title mt-3">Vehicle Services</h5>
+        <p class="card-text">Expert maintenance for bikes & cars.</p>
+       <a href="service.html" class="btn">Book Service</a>
+
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <img src="https://img.freepik.com/premium-photo/various-car-parts-accessories-isolated-white-background_771335-35715.jpg?w=2000" class="card-img-top" alt="Spare Parts" style="height:200px; object-fit:cover; border-radius:12px;">
+        <h5 class="card-title mt-3">Spare Parts</h5>
+        <p class="card-text">Quality spare parts for all your vehicles.</p>
+        <a href="spare.html" class="btn">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <img src="https://wallpapercave.com/wp/wp6700556.jpg" class="card-img-top" alt="Car Rental" style="height:200px; object-fit:cover; border-radius:12px;">
+        <h5 class="card-title mt-3">Car Rental</h5>
+        <p class="card-text">Choose from a range of cars to suit every occasion.</p>
+        <a href="car.html" class="btn">Book Now</a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <img src="https://wallpaperaccess.com/full/1329859.jpg" class="card-img-top" alt="Bike Rental" style="height:200px; object-fit:cover; border-radius:12px;">
+        <h5 class="card-title mt-3">Bike Rental</h5>
+        <p class="card-text">Premium bikes for city rides and road trips.</p>
+        <a href="bike.html" class="btn">Book Now</a>
+      </div>
+    </div>
+
+
+
+
+  </div>
+</section>
+<!-- Why Choose Us -->
+<section class="container my-5">
+  <h2 class="section-title">Why Choose DK-Rental?</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="feature-box">
+        <i class="bi bi-speedometer2"></i>
+        <h5>Premium Vehicles</h5>
+        <p>Top-class bikes & cars maintained to perfection.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-box">
+        <i class="bi bi-shield-check"></i>
+        <h5>Trusted Service</h5>
+        <p>Professional support & hassle-free bookings.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-box">
+        <i class="bi bi-cash-stack"></i>
+        <h5>Affordable Prices</h5>
+        <p>Best rates with no hidden charges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="container my-5">
+  <h2 class="section-title">Happy Customers</h2>
+  <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="testimonial">
+          <img src="" alt="Rahul">
+          <p>"The bikes are in amazing condition! Had a smooth experience booking."</p>
+          <strong>Keerthi Rithika</strong>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="testimonial">
+          <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Sneha">
+          <p>"Affordable and reliable service. Highly recommended!"</p>
+          <strong>- Sneha Patel</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Call to Action -->
+<section class="cta-section">
+  <h2>Ready for Your Next Adventure?</h2>
+  <p>Book your bike or car today and ride with confidence.</p>
+  <a href="#bikes" class="btn btn-lg">Book Now</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 DK-Rental. All Rights Reserved.</p>
+  <p>Email: info@dkrental.com | Phone: +91 98765 43210</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

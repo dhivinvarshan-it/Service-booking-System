@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DK-Automobiles | Spare Parts</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0b0b0b;
+      color: #eee;
+    }
+    .navbar {
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #ff4d4d !important;
+    }
+    .nav-link {
+      color: #ddd !important;
+      margin-left: 15px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .nav-link:hover {
+      color: #ff4d4d !important;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), 
+                  url('https://www.dailyvanguard.com/wp-content/uploads/2015/02/Auto-Spare-Parts.jpg') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      flex-direction: column;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      color: #ccc;
+    }
+    .hero .btn {
+      margin-top: 25px;
+      padding: 14px 36px;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #ff4d4d, #ff9800);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .hero .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px #ff4d4d;
+    }
+    .section-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.5rem;
+      color: #fff;
+    }
+    .section-title::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: #ff4d4d;
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+    .card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card img {
+      height: 230px;
+      object-fit: cover;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+    }
+    .card-title {
+      color: #fff;
+      font-weight: 600;
+    }
+    .card-text {
+      color: #bbb;
+    }
+    .card .btn {
+      background: #ff4d4d;
+      border: none;
+      border-radius: 30px;
+      padding: 8px 20px;
+      transition: all 0.3s;
+    }
+    .card .btn:hover {
+      background: #ff9800;
+      transform: scale(1.08);
+    }
+ .testimonial-card {
+    background: linear-gradient(145deg, rgba(255,77,77,0.05), rgba(255,152,0,0.05));
+    border-radius: 20px;
+    padding: 30px 25px;
+    max-width: 550px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  }
+
+  .testimonial-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #ff4d4d;
+    margin-bottom: 15px;
+  }
+
+  .testimonial-text {
+    font-size: 1.1rem;
+    color: #ddd;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  .testimonial-name {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .testimonial-role {
+    font-size: 0.9rem;
+    color: #ff9800;
+  }
+
+  /* Optional: Carousel controls hover */
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    filter: invert(1);
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Elegant Footer */
+  footer {
+    background:#0b0b0b; 
+    color:#ccc; 
+    font-family:'Poppins', sans-serif; 
+    position: relative; 
+    z-index: 1;
+  }
+  footer a.footer-link {
+    color: #bbb;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  footer a.footer-link:hover {
+    color: #ff4d4d;
+    padding-left: 5px;
+  }
+  footer .footer-social {
+    color: #bbb;
+    transition: all 0.3s ease;
+  }
+  footer .footer-social:hover {
+    color: #ff4d4d;
+    transform: scale(1.3);
+  }
+  footer input:focus {
+    outline: none;
+    box-shadow: 0 0 8px #ff4d4d;
+  }
+  footer button.btn-danger:hover {
+    background: linear-gradient(90deg, #ff4d4d, #ff9800);
+    transform: scale(1.05);
+  }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">DK-Automobiles</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="service.html">Service</a></li>
+        <li class="nav-item"><a class="nav-link active" href="spare.html">Spares</a></li>
+        <li class="nav-item"><a class="nav-link" href="bike.html">Bikes</a></li>
+        <li class="nav-item"><a class="nav-link" href="car.html">Cars</a></li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <h1>Buy Genuine Spare Parts</h1>
+  <p>High-quality parts for your bike and car at the best price.</p>
+  <a href="#spares" class="btn btn-lg">Explore Parts</a>
+</header>
+
+<!-- Spare Parts Section -->
+<section id="spares" class="container my-5">
+  <h2 class="section-title">Choose Your Spare Part</h2>
+
+  <!-- Search -->
+  <div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+      <input type="text" id="searchBar" class="form-control form-control-lg" placeholder="Search for a spare part...">
+    </div>
+  </div>
+
+  <div class="row g-4" id="spareList"></div>
+</section>
+
+<!-- Purchase Modal -->
+<div class="modal fade" id="buyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;">
+      <form id="buyForm" action="spare" method="post">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Spare Part</label>
+            <input type="text" id="spareName" name="spareName" class="form-control" readonly required>
+          </div>
+          <input type="hidden" id="sparePrice" name="sparePrice" required>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Your Name</label>
+            <input type="text" id="buyerName" name="buyerName" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Contact Number</label>
+            <input type="tel" id="buyerContact" name="buyerContact" class="form-control" pattern="[0-9]{10}" placeholder="10-digit number" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Quantity</label>
+            <input type="number" id="spareQty" name="spareQty" class="form-control" min="1" value="1" required>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success px-4 fw-bold">Confirm Purchase</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section id="testimonials" class="container my-5">
+  <h2 class="section-title">Happy Customers</h2>
+  <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="testimonial-card mx-auto text-center">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ramesh K.">
+          <p class="testimonial-text">"Amazing experience! The Royal Enfield Classic was smooth and comfortable. Highly recommended!"</p>
+          <h6 class="testimonial-name">Ramesh K.</h6>
+          <small class="testimonial-role">Biker Enthusiast</small>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="testimonial-card mx-auto text-center">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Keerthi S.">
+          <p class="testimonial-text">"Booking was super easy and the Yamaha R15V4 exceeded my expectations. Will rent again!"</p>
+          <h6 class="testimonial-name">Keerthi S.</h6>
+          <small class="testimonial-role">Adventure Seeker</small>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="testimonial-card mx-auto text-center">
+          <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="Vikram P.">
+          <p class="testimonial-text">"Harley Davidson Street was a beast! The service and support were top-notch."</p>
+          <h6 class="testimonial-name">Vikram P.</h6>
+          <small class="testimonial-role">Motorcycle Lover</small>
+        </div>
+      </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+<!-- Elegant Footer -->
+<footer class="pt-5 pb-3" style="background:#0b0b0b; color:#ccc;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Company Info -->
+      <div class="col-md-3">
+        <h4 class="text-white fw-bold mb-3">DK-Automobiles</h4>
+        <p class="text-secondary">Premium bikes & cars for every ride. Quality service, transparent pricing, and unmatched support for your journeys.</p>
+        <div class="d-flex mt-3">
+          <a href="https://www.facebook.com/" class="footer-social me-3"><i class="bi bi-facebook fs-5"></i></a>
+          <a href="https://www.instagram.com/" class="footer-social me-3"><i class="bi bi-instagram fs-5"></i></a><br>  
+          
+          <a href="https://web.whatsapp.com/" class="footer-social me-3"><i class="bi bi-whatsapp fs-5"></i></a>
+          <a href="https://x.com/" class="footer-social"><i class="bi bi-twitter fs-5"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h4 class="text-white fw-bold mb-3">Quick Links</h4>
+        <ul class="list-unstyled">
+          
+          <li><a href="service.html" class="footer-link">Services</a></li>
+          <li><a href="home.html" class="footer-link">Home</a></li>
+          <li><a href="bike.html" class="footer-link">Bike</a></li>
+          <li><a href="car.html" class="footer-link">Cars</a></li>
+          <li><a href="contact.html" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h4 class="text-white fw-bold mb-3">Contact</h4>
+        <p class="mb-2"><i class="bi bi-envelope-fill me-2"></i> info@dkautomobiles.com</p>
+        <p class="mb-2"><i class="bi bi-telephone-fill me-2"></i> +91 94433 08689</p>
+        <p class="mb-0"><i class="bi bi-geo-alt-fill me-2"></i> 123 Main Street, Coimbatore, India</p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3">
+        <h4 class="text-white fw-bold mb-3">Subscribe</h4>
+        <p class="text-secondary mb-3">Get updates on latest bikes, cars, and exclusive offers.</p>
+        <form class="d-flex" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+          <input type="email" class="form-control me-2" placeholder="Your email" required>
+          <button class="btn btn-danger fw-bold">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary mt-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-column flex-md-row">
+      <p class="mb-0 text-secondary">&copy; 2025 DK-Rental. All Rights Reserved.</p>
+      <p class="mb-0 text-secondary">Designed with <span style="color:#ff4d4d;">❤️</span> by DK Team</p>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Spare data
+  const spares = [
+    {name: "Brake Pads", price: 1200, img:"https://storage.googleapis.com/part-image/Images/Brembo/BremboApprovedKits/KT00027.jpg"},
+    {name: "Clutch Plate", price: 2500, img:"http://www.mpsracing.com/images/products/FBG/ClutchPlates.jpg"},
+    {name: "Air Filter", price: 600, img:"https://algroup.com/wp-content/uploads/2020/09/AIR-Copy-2x-1.png"},
+    {name: "Oil Filter", price: 450, img:"https://m4c.au/wp-content/uploads/2024/06/M4C-Outback-Armour-06-2000px.jpg"},
+    {name: "Shock Absorber", price: 3200, img:"https://tse4.mm.bing.net/th/id/OIP.T4Zz7KMXzZKOFyzrGa_KbwHaHa?pid=Api&P=0&h=180"},
+    {name: "Engine Oil", price: 800, img:"https://napacarcare.com/wp-content/uploads/2022/11/Different-types-of-engine-oil-explained.jpg"},
+    {name: "Chain Sprocket", price: 1800, img:"https://tse1.mm.bing.net/th/id/OIP.yCd3KxirzOFsWOTs8c7mEgHaEW?pid=Api&P=0&h=180"},
+    {name: "Battery", price: 3500, img:"https://tse2.mm.bing.net/th/id/OIP.zdYMRssvTpeQbbZ55a3oiAHaEL?pid=Api&P=0&h=180"}
+  ];
+
+  const spareList = document.getElementById('spareList');
+  spares.forEach(spare => {
+    const col = document.createElement('div');
+    col.className = 'col-md-3 spare-card';
+    col.innerHTML = `
+      <div class="card">
+        <img src="${spare.img}" alt="${spare.name}">
+        <div class="card-body text-center">
+          <h5 class="card-title">${spare.name}</h5>
+          <p class="card-text">₹${spare.price}</p>
+          <button class="btn btn-primary buy-btn" data-bs-toggle="modal" data-bs-target="#buyModal" data-spare="${spare.name}" data-price="${spare.price}">Buy Now</button>
+        </div>
+      </div>
+    `;
+    spareList.appendChild(col);
+  });
+
+  // Bind Buy buttons
+  const spareNameInput = document.getElementById('spareName');
+  const sparePriceInput = document.getElementById('sparePrice');
+
+  document.querySelectorAll('.buy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      spareNameInput.value = btn.dataset.spare;
+      sparePriceInput.value = btn.dataset.price;
+    });
+  });
+
+  // Search filter
+  document.getElementById('searchBar').addEventListener('keyup', function() {
+    const query = this.value.toLowerCase();
+    document.querySelectorAll('.spare-card').forEach(card => {
+      const title = card.querySelector('.card-title').textContent.toLowerCase();
+      card.style.display = title.includes(query) ? "" : "none";
+    });
+  });
+
+  // Form submission
+  document.getElementById('buyForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const buyer = document.getElementById('buyerName').value.trim();
+    const contact = document.getElementById('buyerContact').value.trim();
+    const spare = spareNameInput.value.trim();
+    const price = parseInt(sparePriceInput.value);
+    const qty = parseInt(document.getElementById('spareQty').value);
+
+    if(!buyer || !contact || !spare || isNaN(price) || isNaN(qty) || qty <= 0){
+      alert("Please fill all fields correctly!");
+      return;
+    }
+
+    const totalAmount = price * qty;
+    alert(`Purchase Confirmed!\nSpare: ${spare}\nBuyer: ${buyer}\nQuantity: ${qty}\nTotal: ₹${totalAmount}`);
+
+    // AJAX POST to servlet
+    const formData = new URLSearchParams();
+    formData.append("buyerName", buyer);
+    formData.append("buyerContact", contact);
+    formData.append("spareName", spare);
+    formData.append("sparePrice", price);
+    formData.append("spareQty", qty);
+
+    try {
+      const res = await fetch("spare", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: formData.toString()
+      });
+      const data = await res.json();
+      if(data.status === "success") console.log("Booking stored in DB!");
+      else console.error("Booking failed:", data.message);
+    } catch(err) {
+      console.error("Error sending booking request!", err);
+    }
+  });
+</script>
+</body>
+</html>
